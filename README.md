@@ -31,6 +31,7 @@ photo credits and permitted uses are in [examples](examples/README.md).
 
 Extract the eye-tracking archive locally **outside the Git checkout**. Pass the
 directory containing `derivatives/`, not the ZIP or the Pyxations subdirectory.
+Keep the accompanying `pcs_analysis/` folder beside `eye_tracking/`.
 
 ```sh
 python reproduce.py --eye-tracking /path/to/eye_tracking --out /path/to/private-results

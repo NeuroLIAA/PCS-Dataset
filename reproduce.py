@@ -24,7 +24,13 @@ ROOT = Path(__file__).resolve().parent
 
 
 def read_index(root):
-    path = root / "derivatives/pcs_analysis/pcs_analysis_trials.tsv"
+    # The PCS index accompanies the BIDS dataset, outside its derivatives.
+    path = root.resolve().parent / "pcs_analysis/pcs_analysis_trials.tsv"
+    legacy = root / "derivatives/pcs_analysis/pcs_analysis_trials.tsv"
+    if legacy.is_file():
+        if path.is_file() and path.read_bytes() != legacy.read_bytes():
+            raise ValueError("Conflicting PCS indices; extract one release into a clean folder.")
+        path = legacy
     b = pd.read_csv(path, sep="\t", dtype={"participant_id": str, "session": str})
     b = b.rename(
         columns={

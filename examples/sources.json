@@ -8,7 +8,9 @@
     "licence": "CC BY 2.0",
     "licence_url": "https://creativecommons.org/licenses/by/2.0/",
     "archive_member": "scenes/0039.jpg",
-    "sha256": "d8c973bf776fe4257fb2e3990c779460be9378712649f3cebfbe4a59c5c2daf8",
+    "archive_sha256": "d8c973bf776fe4257fb2e3990c779460be9378712649f3cebfbe4a59c5c2daf8",
+    "sha256": "764428639d8deaf481c24b6033278f6cb06c2351379dd55bbadba781d6cfa73a",
+    "metadata_changes": "EXIF removed from the distributed JPEG. Decoded pixels, colour profile and XMP/IPTC credits are unchanged.",
     "figure_changes": "Uses the prepared PCS experimental JPEG (4:3). Resized to the 1024 × 768 display grid; annotated with fixation overlays and the TP target box in panel (a)."
   },
   "present_cue": {

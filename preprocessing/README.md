@@ -10,9 +10,9 @@ worked example. The deposit does not include the native EDFs.
 
 Use the top-level reproduce.py. It reads:
 
-- derivatives/pcs_analysis/pcs_analysis_trials.tsv: participant and session
+- pcs_analysis/pcs_analysis_trials.tsv (beside eye_tracking/): participant and session
   labels, BIDS trial number, scene, target condition, key, correctness and RT.
-- derivatives/Pyxations/sub-*/ses-*/beh/*eyelink_physioevents.tsv.gz and the
+- eye_tracking/derivatives/Pyxations/sub-*/ses-*/beh/*eyelink_physioevents.tsv.gz and the
   corresponding JSON sidecars: saved fixation and saccade events, already
   assigned to a working eye. Only search-phase events are used.
 
@@ -52,6 +52,10 @@ preliminary archive and/or the local EDF2ASC utility (SR Research).
    plus pyxations_initial_gap.patch (apply with git apply in that checkout).
    This accounts for recordings beginning with many missing coordinates.
    The patch is unnecessary for reading the released derivatives.
+5. finalise_pcs_bids.py: apply pyxations_event_metadata.patch to that same
+   Pyxations checkout and run the script with the re-export ZIP and a new
+   output ZIP as arguments. This updates sidecars and moves the analysis
+   index outside the BIDS root. No patch is needed to read the deposit.
 
 All source-level QC outputs must remain private. Internal checks on file
 integrity and timing do not establish conformance with the official BIDS validator.
