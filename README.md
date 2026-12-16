@@ -8,8 +8,10 @@ whether images that take longer to search in TP also take longer in TA.
 
 This repository contains code, a licensed worked example and a scene grouping
 key. It does not distribute participant records, the full scene collection or
-the original experimental target cues. The restricted Zenodo data deposit is
-in preparation; no dataset DOI is available yet.
+the original experimental target cues. The dataset has a reserved
+[Zenodo DOI: 10.5281/zenodo.25307173](https://doi.org/10.5281/zenodo.25307173).
+The record is a draft. The DOI will resolve after publication; file access
+is currently planned to be restricted.
 
 ## Start with the open example
 
