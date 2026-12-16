@@ -1,0 +1,59 @@
+--- a/pyxations/bids.py
++++ b/pyxations/bids.py
+@@ -639,7 +639,17 @@
+     for eye, rows in (("left", left), ("right", right)):
+         if not rows:
+             continue
+-        frame = pl.DataFrame(rows, strict=False)
++        # Tracking can be lost for longer than the schema inference window.
++        # Keep missing samples null and accept the first valid gaze afterwards.
++        frame = pl.DataFrame(
++            rows,
++            schema_overrides={
++                "x_coordinate": pl.Float64,
++                "y_coordinate": pl.Float64,
++                "pupil_size": pl.Float64,
++            },
++            strict=False,
++        )
+         frequency = declared_frequency or _sampling_frequency(
+             frame["timestamp"], units_per_second=1_000.0
+         )
+@@ -673,7 +683,11 @@
+         )
+     return SourceRecordingBundle(
+         recordings=recordings,
+-        events=pl.DataFrame(events, strict=False) if events else empty_frame(),
++        events=(
++            pl.DataFrame(events, strict=False, infer_schema_length=None)
++            if events
++            else empty_frame()
++        ),
+         calibration=(
+             pl.DataFrame(calibration, strict=False) if calibration else empty_frame()
+         ),
+--- a/tests/test_bids_edge_cases.py
++++ b/tests/test_bids_edge_cases.py
+@@ -187,6 +187,21 @@
+     assert bundle.events.height == 4
+ 
+ 
++def test_eyelink_accepts_long_initial_gap_and_late_events(tmp_path):
++    path = tmp_path / "late.asc"
++    path.write_text(
++        "START 0 LEFT SAMPLES EVENTS\n"
++        + "".join(f"{i} . . .\nMSG {i} sample\n" for i in range(120))
++        + "120 1134.6 237.2 35\nEFIX L 120 121 2 1134.6 237.2 35\nEND 122\n",
++        encoding="utf-8",
++    )
++    bundle = bids._read_eyelink_bundle(path)
++    samples = bundle.recordings[0].samples
++    assert samples["x_coordinate"].null_count() == 120
++    assert samples["x_coordinate"][-1] == 1134.6
++    assert bundle.events["x_avg"][-1] == 1134.6
++
++
+ def test_eyelink_markerless_export_still_uses_record_mode(tmp_path):
+     path = tmp_path / "markerless.asc"
+     path.write_text(
+

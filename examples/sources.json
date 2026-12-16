@@ -1,0 +1,33 @@
+{
+  "scene": {
+    "id": "0039.jpg",
+    "filename": "0039.jpg",
+    "title": "Workshop",
+    "credit": "Daniel Mee",
+    "source": "https://www.flickr.com/photos/danielmee/28260557796/",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "archive_member": "scenes/0039.jpg",
+    "sha256": "d8c973bf776fe4257fb2e3990c779460be9378712649f3cebfbe4a59c5c2daf8",
+    "figure_changes": "Uses the prepared PCS experimental JPEG (4:3). Resized to the 1024 × 768 display grid; annotated with fixation overlays and the TP target box in panel (a)."
+  },
+  "present_cue": {
+    "experimental_id": "tape.jpg",
+    "filename": "illustrative_tape.jpg",
+    "title": "A Roll of Masking Tape",
+    "credit": "HireAHelper",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Roll_of_Masking_Tape_(32410678777).jpg",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+    "figure_changes": "Resized with original aspect ratio; illustrative replacement only, not an experimental cue."
+  },
+  "absent_cue": {
+    "experimental_id": "hammer.jpg",
+    "filename": "illustrative_hammer.jpg",
+    "title": "Claw-hammer.jpg",
+    "credit": "Evan-Amos",
+    "source": "https://commons.wikimedia.org/wiki/File:Claw-hammer.jpg",
+    "licence": "Public domain dedication by the photographer",
+    "figure_changes": "Resized with original aspect ratio; illustrative replacement only, not an experimental cue."
+  }
+}
