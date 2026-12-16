@@ -4,6 +4,6 @@ scipy==1.15.1
 matplotlib==3.9.2
 Pillow==11.1.0
 scikit-image==0.25.2
-polars==1.43.1
+polars==1.43.2
 pyarrow==18.1.0
 pyxations @ git+https://github.com/NeuroLIAA/pyxations.git@11e513fcb605eb36884ce56137582fa15478e554

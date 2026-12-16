@@ -38,9 +38,18 @@ python reproduce.py --eye-tracking /path/to/eye_tracking --out /path/to/private-
 ```
 
 Use a private output directory: the analysis produces observer partition
-assignments as well as aggregate results. The script reads the retained index
-and the selected-eye event tables; it does not re-detect eye movements. The
-sample files are unnecessary for this step.
+assignments and trial-level counts as well as aggregate results.
+The script reads the retained index and the selected-eye event tables;
+it does not re-detect eye movements. The sample files are unnecessary here.
+
+The full run writes the manuscript's event-coverage table to
+`event_coverage.csv` in the output directory. Join it to
+`pcs_analysis_trials.tsv` on `participant_id`, `session` and
+`bids_trial_number`, reading the identifiers as strings. Each row includes
+the scene and counts of saved search-phase `fixations` and `saccades` before
+plot filtering. A zero means that no event of that type was saved for the
+trial. Of 9,176 retained trials, 19 lack fixations and 18 lack saccades;
+17 are in both groups. Keep this file with the participant data.
 
 | Output | Calculation | Code |
 |---|---|---|

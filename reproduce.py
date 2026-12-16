@@ -109,6 +109,22 @@ def read_events(root, b):
     return fixes, sacc
 
 
+def event_coverage(trials, fix, sacc):
+    """Count saved search events before plot filtering, including zero-event trials."""
+    keys = ["participant", "session", "trial_number"]
+    table = trials[keys + ["scene"]].set_index(keys, verify_integrity=True)
+    for name, events in (("fixations", fix), ("saccades", sacc)):
+        counts = events.groupby(keys).size()
+        table[name] = counts.reindex(table.index, fill_value=0)
+        if table[name].sum() != len(events):
+            raise ValueError(f"Found {name} outside the retained trial index")
+    table = table.reset_index().rename(
+        columns={"participant": "participant_id", "trial_number": "bids_trial_number"}
+    )
+    table["participant_id"] = "sub-" + table["participant_id"]
+    return table
+
+
 def example(out):
     scene = ROOT / "examples/0039.jpg"
     draw(scene, ROOT / "examples/target_present_roi.csv", out)
@@ -127,6 +143,13 @@ def run(root, out):
     reliability_figure(out, repeated, refs, summary)
     print("Reading selected-eye event tables", flush=True)
     fix, sacc = read_events(root, b)
+    coverage = event_coverage(b, fix, sacc)
+    coverage.to_csv(out / "event_coverage.csv", index=False)
+    print(
+        f"Saved search events: {coverage.fixations.eq(0).sum()} trials without "
+        f"fixations, {coverage.saccades.eq(0).sum()} without saccades, "
+        f"{(coverage.fixations.eq(0) & coverage.saccades.eq(0)).sum()} without either."
+    )
     task = figure_task(
         ROOT, fix, out, fade_low_density=True, output_stem="Figure_1_workshop"
     )
